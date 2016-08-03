@@ -2,51 +2,53 @@ Welcome to the django-ajax-views wiki!
 
 
 https://github.com/clientIO/joint/blob/master/wrappers/joint.head.js
+
 https://github.com/clientIO/joint/blob/master/wrappers/joint.foot.js
 
-`
-(function(root, factory) {
 
-    if (typeof define === 'function' && define.amd) {
+    (function(root, factory) {
 
-        // For AMD.
+        if (typeof define === 'function' && define.amd) {
 
-        define(['backbone', 'lodash', 'jquery'], function(Backbone, _, $) {
+            // For AMD.
 
-            Backbone.$ = $;
+            define(['backbone', 'lodash', 'jquery'], function(Backbone, _, $) {
 
-            return factory(root, Backbone, _, $);
-        });
+                Backbone.$ = $;
 
-    } else if (typeof exports !== 'undefined') {
+                return factory(root, Backbone, _, $);
+            });
 
-        // For Node.js or CommonJS.
+        } else if (typeof exports !== 'undefined') {
 
-        var Backbone = require('backbone');
-        var _ = require('lodash');
-        var $ = Backbone.$ = require('jquery');
+            // For Node.js or CommonJS.
 
-        module.exports = factory(root, Backbone, _, $);
+            var Backbone = require('backbone');
+            var _ = require('lodash');
+            var $ = Backbone.$ = require('jquery');
 
-    } else {
+            module.exports = factory(root, Backbone, _, $);
 
-        // As a browser global.
+        } else {
 
-        var Backbone = root.Backbone;
-        var _ = root._;
-        var $ = Backbone.$ = root.jQuery || root.$;
+            // As a browser global.
 
-        root.joint = factory(root, Backbone, _, $);
-        root.g = root.joint.g;
-        root.V = root.Vectorizer = root.joint.V;
-    }
+            var Backbone = root.Backbone;
+            var _ = root._;
+            var $ = Backbone.$ = root.jQuery || root.$;
 
-}(this, function(root, Backbone, _, $) {
-    // jointjs library code
-    joint.g = g;
-    joint.V = joint.Vectorizer = V;
+            root.joint = factory(root, Backbone, _, $);
+            root.g = root.joint.g;
+            root.V = root.Vectorizer = root.joint.V;
+        }
 
-    return joint;
+    }(this, function(root, Backbone, _, $) {
 
-}));
-`
+        // jointjs library code
+
+        joint.g = g;
+        joint.V = joint.Vectorizer = V;
+
+        return joint;
+
+    }));
